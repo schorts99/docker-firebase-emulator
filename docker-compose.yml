@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  firebase-emulator:
+    build: .
+    image: firebase-emulator:latest
+    container_name: firebase-emulator
+    volumes:
+      - .:/app
+    ports:
+      - "4000:4000"
+      - "9099:9099"
+      - "8080:8080"
+      - "5001:5001"
+      - "9000:9000"
+    environment:
+      - FIREBASE_PROJECT_NAME=${FIREBASE_PROJECT_NAME}
+      - FIREBASE_CLI_SKIP_APPCHECK=true
+    command: firebase emulators:start --project=${FIREBASE_PROJECT_NAME} --only=firestore,database,pubsub --import=./.data --export-on-exit=./.data
+    restart: unless-stopped
